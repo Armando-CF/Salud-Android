@@ -34,6 +34,13 @@ const errors = await withApp({ seed: 'person' }, async ({ page, go, shot, auditI
   check(await page.evaluate(() => document.documentElement.dataset.wallpaper) === 'hearts', 'el fondo se conserva al recargar')
   await go('/'); await shot('wall_hearts')
   await go('/ajustes'); await page.getByRole('button', { name: 'Flores' }).click(); await page.waitForTimeout(400); await shot('wall_settings'); await go('/sintomas'); await shot('wall_flowers')
+  for (const [name, key] of [['Gatitos', 'cats'], ['Perritos', 'dogs'], ['Solecitos', 'suns'], ['Estrellas', 'stars']]) {
+    await go('/ajustes'); await page.getByRole('button', { name }).click()
+    await page.waitForFunction((k) => document.documentElement.dataset.wallpaper === k, key, { timeout: 5000 }).catch(() => {})
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('.page-body')).backgroundImage.startsWith('url(')), `fondo ${name} aplicado`)
+    await go('/'); await shot('wall_' + key)
+  }
+  await go('/ajustes'); await shot('wall_picker')
 })
 if (errors.length) check(false, 'errores de consola: ' + errors.slice(0, 3).join(' | '))
 await withApp({ seed: 'empty', dark: true }, async ({ page, go, shot }) => {

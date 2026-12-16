@@ -118,7 +118,7 @@ fun SectionCard(
     contentPadding: Dp = 16.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val colors = CardDefaults.cardColors(containerColor = containerColor)
+    val colors = CardDefaults.cardColors(containerColor = containerColor.overWallpaper())
     val border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     val body: @Composable ColumnScope.() -> Unit = {
         Column(Modifier.padding(contentPadding)) {

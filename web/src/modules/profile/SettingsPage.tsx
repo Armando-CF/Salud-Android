@@ -100,7 +100,7 @@ export function SettingsPage() {
       <Card title="Apariencia">
         <SettingHeader icon={Palette} title="Tema" text="Colores claros, oscuros o los que use tu teléfono." />
         <Segmented options={THEMES} value={(themeMode ?? 'system') as 'system' | 'light' | 'dark'} onChange={(v) => void setThemeMode(v)} />
-        <SettingHeader icon={Palette} title="Fondo" text="Un toque decorativo detrás de las tarjetas." />
+        <SettingHeader icon={Palette} title="Fondo" text="Un dibujo decorativo en toda la app." />
         <div className="wp-options" role="group" aria-label="Fondo">
           {WALLPAPERS.map(([k, label]) => (
             <button key={k} type="button" className={`wp-preview ${k}${(wallpaper ?? 'none') === k ? ' on' : ''}`} aria-pressed={(wallpaper ?? 'none') === k} onClick={() => void setWallpaper(k)}><span>{label}</span></button>

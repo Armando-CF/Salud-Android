@@ -52,7 +52,7 @@ export const SETTING_DEFAULTS = {
   onboardingDone: false,
   /** "system", "light" o "dark". */
   themeMode: 'system' as string,
-  /** Fondo decorativo: "none", "hearts", "flowers" o "stars". */
+  /** Fondo decorativo: "none", "hearts", "flowers", "stars", "cats", "dogs" o "suns". */
   wallpaper: 'none' as string,
   /** Hash (SHA-256, con sal) del PIN de bloqueo; "" = sin bloqueo. */
   pinHash: '' as string,
@@ -91,7 +91,7 @@ export function applyTheme(mode: string): void {
 }
 
 /** Fondos decorativos disponibles. */
-export const WALLPAPERS = [['none', 'Liso'], ['hearts', 'Corazones'], ['flowers', 'Flores'], ['stars', 'Estrellas']] as const
+export const WALLPAPERS = [['none', 'Liso'], ['hearts', 'Corazones'], ['flowers', 'Flores'], ['stars', 'Estrellas'], ['cats', 'Gatitos'], ['dogs', 'Perritos'], ['suns', 'Solecitos']] as const
 
 /** Aplica el fondo decorativo al documento y lo deja en caché para el siguiente arranque. */
 export function applyWallpaper(name: string): void {

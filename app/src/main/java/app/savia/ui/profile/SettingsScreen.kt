@@ -294,7 +294,7 @@ fun SettingsScreen(nav: NavController) {
                     { it?.let { v -> prefs.themeMode.value = v } },
                 )
                 Spacer(Modifier.height(12.dp))
-                SettingHeader(Icons.Filled.Palette, "Fondo", "Un toque decorativo detrás de las tarjetas.")
+                SettingHeader(Icons.Filled.Palette, "Fondo", "Un dibujo decorativo en toda la app.")
                 Spacer(Modifier.height(6.dp))
                 WallpaperPicker(wallpaper) { prefs.wallpaper.value = it }
             }
@@ -540,11 +540,12 @@ private fun SwitchRow(
     }
 }
 
-/** Cuatro muestras (liso, corazones, flores, estrellas); la elegida lleva borde del color principal. */
+/** Muestras de cada fondo, en filas de cuatro; la elegida lleva borde del color principal. */
 @Composable
 private fun WallpaperPicker(selected: String, onSelect: (String) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        WALLPAPERS.forEach { (key, label) ->
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      WALLPAPERS.chunked(4).forEach { row -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        row.forEach { (key, label) ->
             val on = key == selected
             Box(
                 Modifier
@@ -569,5 +570,7 @@ private fun WallpaperPicker(selected: String, onSelect: (String) -> Unit) {
                 )
             }
         }
+        repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+      } }
     }
 }

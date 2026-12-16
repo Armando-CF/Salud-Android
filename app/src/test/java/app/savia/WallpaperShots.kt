@@ -30,6 +30,30 @@ class WallpaperShots : ScreenshotBase() {
     }
 
     @Test
+    fun cats() {
+        DemoData.seed()
+        shotWhen("wall_cats", "Síntomas recientes") {
+            CompositionLocalProvider(LocalWallpaper provides "cats") { HomeScreen(rememberNavController()) }
+        }
+    }
+
+    @Test
+    fun dogsDark() {
+        DemoData.seed()
+        shotWhen("wall_dogs_dark", "Síntomas recientes", dark = true) {
+            CompositionLocalProvider(LocalWallpaper provides "dogs") { HomeScreen(rememberNavController()) }
+        }
+    }
+
+    @Test
+    fun suns() {
+        DemoData.seed()
+        shotWhen("wall_suns", "Síntomas recientes") {
+            CompositionLocalProvider(LocalWallpaper provides "suns") { HomeScreen(rememberNavController()) }
+        }
+    }
+
+    @Test
     @Config(sdk = [35], qualifiers = "w411dp-h1500dp-xhdpi")
     fun picker() {
         Savia.prefs.wallpaper.value = "stars"
@@ -37,7 +61,7 @@ class WallpaperShots : ScreenshotBase() {
             CompositionLocalProvider(LocalWallpaper provides "stars") { SettingsScreen(rememberNavController()) }
         }
         assertEquals("stars", Savia.prefs.wallpaper.value)
-        assertEquals(listOf("none", "hearts", "flowers", "stars"), WALLPAPERS.map { it.first })
+        assertEquals(listOf("none", "hearts", "flowers", "stars", "cats", "dogs", "suns"), WALLPAPERS.map { it.first })
         Savia.prefs.wallpaper.value = "none"
     }
 }
