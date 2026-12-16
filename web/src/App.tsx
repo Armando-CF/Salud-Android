@@ -5,7 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { CalendarDays, Droplet, LayoutGrid, NotebookPen, PersonStanding, Scale } from 'lucide-react'
 import { dbFor } from './data/db'
 import { PetSpecies } from './data/catalogs'
-import { applyTheme, getSetting, setSetting, usePref, useSetting } from './data/prefs'
+import { applyTheme, applyWallpaper, getSetting, setSetting, usePref, useSetting } from './data/prefs'
 import { ProfileContext, initProfiles, toInfo, useActive, useActiveId, type ActiveProfile } from './data/profiles'
 import { PawIcon, TabsContext, ToastProvider } from './ui'
 import { HomePage, MorePage } from './modules/home'
@@ -13,7 +13,7 @@ import { SymptomEditPage, SymptomsPage } from './modules/symptoms'
 import { SelfExamPage, WellbeingPage } from './modules/wellbeing'
 import { MeasurementDetailPage, MeasurementsPage } from './modules/measure'
 import { ParamTrendPage, StudiesPage, StudyDetailPage, StudyEditPage } from './modules/studies'
-import { CycleDayPage, CyclePage, CycleSettingsPage, CycleStatsPage } from './modules/cycle'
+import { CycleDayPage, CyclePage, CycleSettingsPage, CycleStatsPage, PhasesPage } from './modules/cycle'
 import { AppointmentEditPage, AppointmentsPage, MedEditPage, MedsPage } from './modules/meds'
 import { VaccineEditPage, VaccinesPage } from './modules/vaccines'
 import { AtlasPage } from './modules/atlas'
@@ -39,6 +39,7 @@ export default function App() {
     ;(async () => {
       await initProfiles()
       applyTheme(await getSetting('themeMode'))
+      applyWallpaper(await getSetting('wallpaper'))
       // Pide al navegador que no borre los datos locales por falta de espacio.
       try { await navigator.storage?.persist?.() } catch { /* no disponible */ }
       if (alive) setReady(true)
@@ -157,6 +158,7 @@ function Shell() {
         <Route path="/ciclo/dia/:day" element={<CycleDayPage />} />
         <Route path="/ciclo/estadisticas" element={<CycleStatsPage />} />
         <Route path="/ciclo/ajustes" element={<CycleSettingsPage />} />
+        <Route path="/ciclo/fases" element={<PhasesPage />} />
         <Route path="/mediciones" element={<MeasurementsPage />} />
         <Route path="/mediciones/:type" element={<MeasurementDetailPage />} />
         <Route path="/estudios" element={<StudiesPage />} />

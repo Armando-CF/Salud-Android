@@ -5,7 +5,7 @@ import {
   Smartphone, Trash2, UserRound, Users,
 } from 'lucide-react'
 import pkg from '../../../package.json'
-import { usePref, useSetting } from '../../data/prefs'
+import { WALLPAPERS, usePref, useSetting } from '../../data/prefs'
 import { displayName, useActive } from '../../data/profiles'
 import { Fmt, millisToEpochDay } from '../../lib/dates'
 import { isIos, isStandalone } from '../../lib/files'
@@ -39,6 +39,7 @@ export function SettingsPage() {
   const { info: active, db, isPet: pet } = useActive()
   const profiles = useProfileList()
   const [themeMode, setThemeMode] = useSetting('themeMode')
+  const [wallpaper, setWallpaper] = useSetting('wallpaper')
   const [pinHash] = useSetting('pinHash')
   const [lastBackup] = useSetting('lastBackup')
   const [cycleEnabled, setCycleEnabled] = usePref('cycleEnabled')
@@ -99,6 +100,12 @@ export function SettingsPage() {
       <Card title="Apariencia">
         <SettingHeader icon={Palette} title="Tema" text="Colores claros, oscuros o los que use tu teléfono." />
         <Segmented options={THEMES} value={(themeMode ?? 'system') as 'system' | 'light' | 'dark'} onChange={(v) => void setThemeMode(v)} />
+        <SettingHeader icon={Palette} title="Fondo" text="Un toque decorativo detrás de las tarjetas." />
+        <div className="wp-options" role="group" aria-label="Fondo">
+          {WALLPAPERS.map(([k, label]) => (
+            <button key={k} type="button" className={`wp-preview ${k}${(wallpaper ?? 'none') === k ? ' on' : ''}`} aria-pressed={(wallpaper ?? 'none') === k} onClick={() => void setWallpaper(k)}><span>{label}</span></button>
+          ))}
+        </div>
       </Card>
 
       {!pet && (

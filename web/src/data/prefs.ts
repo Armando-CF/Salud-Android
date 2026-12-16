@@ -52,6 +52,8 @@ export const SETTING_DEFAULTS = {
   onboardingDone: false,
   /** "system", "light" o "dark". */
   themeMode: 'system' as string,
+  /** Fondo decorativo: "none", "hearts", "flowers" o "stars". */
+  wallpaper: 'none' as string,
   /** Hash (SHA-256, con sal) del PIN de bloqueo; "" = sin bloqueo. */
   pinHash: '' as string,
   pinSalt: '' as string,
@@ -69,6 +71,7 @@ export async function getSetting<K extends SettingKey>(key: K): Promise<SettingV
 export async function setSetting<K extends SettingKey>(key: K, value: SettingValue<K>): Promise<void> {
   await meta.kv.put({ key, value })
   if (key === 'themeMode') applyTheme(value as string)
+  if (key === 'wallpaper') applyWallpaper(value as string)
 }
 
 /** Ajuste global reactivo. Devuelve `undefined` mientras carga. */
@@ -85,4 +88,14 @@ export function applyTheme(mode: string): void {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   const color = dark ? '#0F1512' : '#1B6B58'
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', color))
+}
+
+/** Fondos decorativos disponibles. */
+export const WALLPAPERS = [['none', 'Liso'], ['hearts', 'Corazones'], ['flowers', 'Flores'], ['stars', 'Estrellas']] as const
+
+/** Aplica el fondo decorativo al documento y lo deja en caché para el siguiente arranque. */
+export function applyWallpaper(name: string): void {
+  if (typeof document === 'undefined') return
+  try { localStorage.setItem('savia-wallpaper', name) } catch { /* sin almacenamiento local */ }
+  document.documentElement.dataset.wallpaper = name
 }

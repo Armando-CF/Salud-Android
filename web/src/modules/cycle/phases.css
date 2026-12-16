@@ -1,0 +1,16 @@
+.ph-chart { width: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.ph-chart text { font-family: inherit; }
+.ph-scene { width: 100%; }
+.ph-day { display: flex; align-items: baseline; gap: 8px; }
+.ph-day b { font-size: 26px; font-weight: 800; }
+.ph-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ph-tabs button { border: 1.5px solid var(--line); background: var(--surface); border-radius: 14px; min-height: 52px; padding: 4px 2px; font-size: 12.5px; font-weight: 700; color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.ph-tabs button i { width: 22px; height: 6px; border-radius: 3px; display: block; }
+.ph-tabs button.on { border-color: transparent; color: #fff; }
+.ph-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
+.ph-h { font-size: 13.5px; font-weight: 700; margin-top: 4px; }
+.ph-faq { border-top: 1px solid var(--line); }
+.ph-faq button { width: 100%; text-align: left; background: transparent; border: 0; padding: 13px 2px; font-weight: 600; font-size: 16px; color: var(--text); display: flex; gap: 8px; align-items: center; cursor: pointer; min-height: 48px; }
+.ph-faq p { padding: 0 2px 14px; color: var(--muted); }
+.ph-meter { display: flex; gap: 4px; }
+.ph-meter i { flex: 1; height: 8px; border-radius: 4px; background: var(--surface-3); }

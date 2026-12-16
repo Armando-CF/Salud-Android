@@ -2,7 +2,7 @@
 import { useRef, useState, type TouchEvent } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useNavigate } from 'react-router-dom'
-import { BarChart3, ChevronLeft, ChevronRight, Droplet, NotebookPen, Pencil, Settings } from 'lucide-react'
+import { BarChart3, ChevronLeft, CircleHelp, ChevronRight, Droplet, NotebookPen, Pencil, Settings } from 'lucide-react'
 import { CycleCatalog } from '../../data/catalogs'
 import { getPref, usePref } from '../../data/prefs'
 import { useActive, useDb } from '../../data/profiles'
@@ -101,6 +101,7 @@ function CycleMain() {
 // ── Encabezado ─────────────────────────────────────────────────────────────────────────────────
 
 function HeaderCard({ state, showFert }: { state: CycleUiState; showFert: boolean }) {
+  const nav = useNavigate()
   const a = state.analysis
   const s = state.status
   const window = a.nextFertileWindow
@@ -119,7 +120,10 @@ function HeaderCard({ state, showFert }: { state: CycleUiState; showFert: boolea
             <Droplet size={40} color="var(--period)" />
           )}
         </CycleRing>
-        <div className="cy-phase" style={{ color: s.inPeriod || a.lateDays > 0 ? 'var(--period)' : 'var(--primary)' }}>{s.phaseLabel}</div>
+        <button type="button" className="cy-phase" onClick={() => nav('/ciclo/fases')} aria-label={`${s.phaseLabel}: ver qué significa`}
+          style={{ color: s.inPeriod || a.lateDays > 0 ? 'var(--period)' : 'var(--primary)', background: 'transparent', border: 0, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6, minHeight: 36, font: 'inherit', fontWeight: 700 }}>
+          {s.phaseLabel}<CircleHelp size={17} />
+        </button>
         <div className="cy-headline">{s.headline}</div>
         {s.detail && <div className="muted">{s.detail}</div>}
         {showFert && s.cycleDay !== null && (window || ov !== null) && (

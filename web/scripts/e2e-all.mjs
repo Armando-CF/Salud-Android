@@ -7,7 +7,7 @@ import { withApp } from './pw.mjs'
 const fails = []
 const fail = (m) => { fails.push(m); console.error('FALLA:', m) }
 const ROUTES = [
-  '/', '/mas', '/sintomas', '/sintomas/nuevo', '/sintomas/1', '/cuerpo', '/ciclo', '/ciclo/estadisticas', '/ciclo/ajustes',
+  '/', '/mas', '/sintomas', '/sintomas/nuevo', '/sintomas/1', '/cuerpo', '/ciclo', '/ciclo/estadisticas', '/ciclo/fases', '/ciclo/ajustes',
   '/mediciones', '/mediciones/weight', '/mediciones/weight?add=1', '/mediciones/bp', '/mediciones/temp', '/estudios', '/estudios/nuevo', '/estudios/1',
   '/estudios/1/editar', '/medicamentos', '/medicamentos/nuevo', '/medicamentos/1', '/citas', '/citas/nueva', '/citas/1', '/vacunas', '/vacunas/nueva',
   '/vacunas/1', '/bienestar', '/autoexploracion', '/ficha', '/perfiles', '/perfiles/nuevo/person', '/perfiles/nuevo/pet', '/exportar', '/ajustes', '/no-existe',
