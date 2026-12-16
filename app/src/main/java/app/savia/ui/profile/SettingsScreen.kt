@@ -11,6 +11,10 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import app.savia.ui.components.WallpaperSwatch
+import app.savia.ui.components.WALLPAPERS
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -179,6 +183,7 @@ fun SettingsScreen(nav: NavController) {
     val context = LocalContext.current
     val prefs = Savia.prefs
     val themeMode by prefs.themeMode.flow.collectAsStateWithLifecycle()
+    val wallpaper by prefs.wallpaper.flow.collectAsStateWithLifecycle()
     val cycleEnabled by prefs.cycleEnabled.flow.collectAsStateWithLifecycle()
     val atlasSex by prefs.atlasSex.flow.collectAsStateWithLifecycle()
     val appLock by prefs.appLock.flow.collectAsStateWithLifecycle()
@@ -288,6 +293,10 @@ fun SettingsScreen(nav: NavController) {
                     themeMode,
                     { it?.let { v -> prefs.themeMode.value = v } },
                 )
+                Spacer(Modifier.height(12.dp))
+                SettingHeader(Icons.Filled.Palette, "Fondo", "Un toque decorativo detrás de las tarjetas.")
+                Spacer(Modifier.height(6.dp))
+                WallpaperPicker(wallpaper) { prefs.wallpaper.value = it }
             }
 
             if (!pet) SectionCard(title = "Módulos") {
@@ -528,5 +537,37 @@ private fun SwitchRow(
         }
         Spacer(Modifier.width(10.dp))
         Switch(checked = checked, onCheckedChange = null)
+    }
+}
+
+/** Cuatro muestras (liso, corazones, flores, estrellas); la elegida lleva borde del color principal. */
+@Composable
+private fun WallpaperPicker(selected: String, onSelect: (String) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        WALLPAPERS.forEach { (key, label) ->
+            val on = key == selected
+            Box(
+                Modifier
+                    .weight(1f)
+                    .height(72.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(MaterialTheme.colorScheme.background)
+                    .border(2.dp, if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp))
+                    .selectable(selected = on, role = Role.RadioButton, onClick = { onSelect(key) }),
+            ) {
+                WallpaperSwatch(key)
+                Text(
+                    label,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = 5.dp)
+                        .background(MaterialTheme.colorScheme.background, RoundedCornerShape(8.dp))
+                        .padding(horizontal = 5.dp),
+                )
+            }
+        }
     }
 }

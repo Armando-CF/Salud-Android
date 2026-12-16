@@ -103,7 +103,7 @@ fun SaviaScaffold(
         containerColor = MaterialTheme.colorScheme.background,
     ) { pad ->
         // Con el teclado abierto el contenido se encoge para que todo siga siendo alcanzable al desplazarse.
-        Box(Modifier.fillMaxSize().imePadding()) { content(pad) }
+        Box(Modifier.fillMaxSize().wallpaperBackground().imePadding()) { content(pad) }
     }
 }
 

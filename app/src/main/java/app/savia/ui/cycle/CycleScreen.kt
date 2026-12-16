@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -21,6 +22,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
@@ -55,6 +57,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -110,7 +113,7 @@ fun CycleScreen(nav: NavController, onBack: (() -> Unit)?) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (state.analysis.hasData) {
-                HeaderCard(state, showFert)
+                HeaderCard(state, showFert) { nav.navigate(Routes.CYCLE_PHASES) }
                 QuickActionsCard(state, context) { nav.navigate(Routes.cycleDay(state.today)) }
             } else {
                 FirstTimeCard(onPickStart = { pickStart = true }, onEdit = { editMode = true })
@@ -159,7 +162,7 @@ fun CycleScreen(nav: NavController, onBack: (() -> Unit)?) {
 // ---------------------------------------------------------------------------------------------
 
 @Composable
-private fun HeaderCard(state: CycleUiState, showFert: Boolean) {
+private fun HeaderCard(state: CycleUiState, showFert: Boolean, onPhaseInfo: () -> Unit) {
     val a = state.analysis
     val status = state.status
     val colors = SaviaTheme.colors
@@ -182,12 +185,19 @@ private fun HeaderCard(state: CycleUiState, showFert: Boolean) {
                 }
             }
             Spacer(Modifier.height(10.dp))
-            Text(
-                status.phaseLabel,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = if (status.inPeriod || a.lateDays > 0) colors.period else MaterialTheme.colorScheme.primary,
-            )
+            val phaseColor = if (status.inPeriod || a.lateDays > 0) colors.period else MaterialTheme.colorScheme.primary
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(50))
+                    .clickable(onClickLabel = "Ver qué significa", role = Role.Button, onClick = onPhaseInfo)
+                    .heightIn(min = 40.dp)
+                    .padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(status.phaseLabel, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = phaseColor)
+                Spacer(Modifier.width(6.dp))
+                Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = null, tint = phaseColor, modifier = Modifier.size(18.dp))
+            }
             Text(
                 status.headline,
                 style = MaterialTheme.typography.headlineSmall,

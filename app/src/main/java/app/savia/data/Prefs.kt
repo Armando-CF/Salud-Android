@@ -37,6 +37,9 @@ class GlobalPrefs(context: Context) {
     /** "system", "light" o "dark". */
     val themeMode = Pref(sp, "theme_mode", "system", { s, k, d -> s.getString(k, d) ?: d }, { e, k, v -> e.putString(k, v) })
 
+    /** Fondo decorativo: "none", "hearts", "flowers" o "stars". */
+    val wallpaper = Pref(sp, "wallpaper", "none", { s, k, d -> s.getString(k, d) ?: d }, { e, k, v -> e.putString(k, v) })
+
     /** Pedir huella / PIN del teléfono al abrir. */
     val appLock = Pref(sp, "app_lock", false, { s, k, d -> s.getBoolean(k, d) }, { e, k, v -> e.putBoolean(k, v) })
 }
@@ -65,6 +68,9 @@ class Prefs(context: Context, fileName: String = FILE, global: GlobalPrefs? = nu
 
     /** "system", "light" o "dark". */
     val themeMode: Pref<String> get() = g.themeMode
+
+    /** Fondo decorativo: "none", "hearts", "flowers" o "stars". */
+    val wallpaper: Pref<String> get() = g.wallpaper
 
     /** Pedir huella / PIN del teléfono al abrir. */
     val appLock: Pref<Boolean> get() = g.appLock

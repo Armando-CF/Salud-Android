@@ -19,6 +19,7 @@ object Routes {
     const val APPOINTMENTS = "appointments"
     const val CYCLE_STATS = "cycle_stats"
     const val CYCLE_SETTINGS = "cycle_settings"
+    const val CYCLE_PHASES = "cycle_phases"
     const val EXPORT = "export"
     const val PROFILE = "profile"
     const val SETTINGS = "settings"

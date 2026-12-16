@@ -15,6 +15,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import app.savia.ui.components.NavRow
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -57,7 +61,15 @@ fun CycleStatsScreen(nav: NavController) {
         return
     }
     val state = rememberCycleState()
-    SaviaScaffold(title = "Estadísticas del ciclo", onBack = { nav.back() }) { pad ->
+    SaviaScaffold(
+        title = "Estadísticas del ciclo",
+        onBack = { nav.back() },
+        actions = {
+            IconButton(onClick = { nav.navigate(Routes.CYCLE_PHASES) }) {
+                Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = "Conoce las fases del ciclo")
+            }
+        },
+    ) { pad ->
         if (!state.loaded) return@SaviaScaffold
         val a = state.analysis
         if (!a.hasData) {
@@ -126,6 +138,14 @@ fun CycleStatsScreen(nav: NavController) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+            }
+            SectionCard(contentPadding = 6.dp) {
+                NavRow(
+                    Icons.AutoMirrored.Filled.HelpOutline,
+                    "Conoce tu ciclo",
+                    onClick = { nav.navigate(Routes.CYCLE_PHASES) },
+                    subtitle = "Qué pasa en cada fase, día por día",
+                )
             }
             InfoNote(
                 "Conviene consultar a una persona profesional de la salud si, de forma sostenida, tus ciclos duran menos de 21 " +

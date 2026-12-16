@@ -35,6 +35,7 @@ import app.savia.Savia
 import app.savia.ui.atlas.BodyAtlasScreen
 import app.savia.ui.cycle.CycleDayScreen
 import app.savia.ui.cycle.CycleScreen
+import app.savia.ui.cycle.CyclePhasesScreen
 import app.savia.ui.cycle.CycleSettingsScreen
 import app.savia.ui.cycle.CycleStatsScreen
 import app.savia.ui.energy.EnergyScreen
@@ -161,6 +162,7 @@ fun AppNav() {
                 }
                 composable(Routes.CYCLE_STATS) { CycleStatsScreen(nav) }
                 composable(Routes.CYCLE_SETTINGS) { CycleSettingsScreen(nav) }
+                composable(Routes.CYCLE_PHASES) { CyclePhasesScreen(nav) }
 
                 composable(Routes.STUDIES) { StudiesScreen(nav) }
                 composable("study/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { e ->

@@ -99,6 +99,11 @@ class NavSmokeTest {
         tap("Ciclo")
         compose.onAllNodesWithContentDescription("Estadísticas", substring = true).onFirst().performClick()
         compose.waitForIdle()
+        compose.onAllNodesWithContentDescription("Conoce las fases", substring = true).onFirst().performClick()
+        waitFor(hasText("Preguntas frecuentes"))
+        tap("Lútea")
+        waitFor(hasText("Fase lútea"))
+        back()
         back()
     }
 

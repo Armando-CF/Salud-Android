@@ -26,6 +26,8 @@ Hay dos versiones con las mismas funciones:
 | **Estudios y chequeos** | Resultados de laboratorio con rangos de referencia, evolución de cada parámetro en el tiempo, adjuntos (fotos/PDF) y fechas de seguimiento. |
 | **Medicamentos y citas** | Tomas del día, adherencia, citas médicas y recordatorios con notificaciones. |
 | **Gasto de energía** | Estimación automática de cuánto quemas al día: metabolismo basal (Mifflin-St Jeor) con tu peso, estatura, edad y sexo; total según tu nivel de actividad (sugerido a partir del ejercicio registrado); reparto en basal, movimiento y digestión; lectura de tu tendencia de peso y calculadora de ejercicios con METs. |
+| **Conoce tu ciclo** | Guía interactiva de las fases (menstruación, folicular, ovulación y lútea): gráfica de hormonas que se recorre con el dedo, ilustración del ovario y el útero día a día, qué puedes sentir, qué ayuda, posibilidad de embarazo y preguntas frecuentes, ajustada a la duración de tu ciclo. |
+| **Fondos** | Fondos decorativos opcionales (corazones, flores o estrellas) elegibles en Ajustes → Apariencia. |
 | **Bienestar diario** | Ánimo, energía, estrés, sueño, agua y ejercicio, con tendencias. |
 | **Autoexploración** | Registro y guía de autoexploración mamaria, testicular y de piel. |
 | **Mi ficha** | Datos médicos básicos: tipo de sangre, alergias, padecimientos, contacto de emergencia. |
